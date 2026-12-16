@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block body %}<h2>Encrypt File (Sender)</h2><div class="card"><form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{ csrf_token }}">
+<label>File (any binary type)</label><input type="file" name="file" required>
+<label>Mode</label><select name="mode"><option value="combined">Mode 3 · ML-KEM + AES-256-GCM (proposed)</option><option value="aes">Mode 1 · AES-256-GCM only (pre-shared key)</option><option value="rsa">Mode 4 · RSA-2048 + AES-256-GCM (classical reference)</option></select>
+<p class="na">Mode 2 (ML-KEM only) establishes keys and does not encrypt files — see the Comparison Lab.</p>
+<label>Receiver public key (modes 3 &amp; 4) — protection level is set by the ML-KEM parameter: 512 = Standard, 768 = High (default), 1024 = Maximum</label>
+<select name="receiver">{% for r in receivers %}<option value="{{ r.id }}">#{{ r.id }} {{ r.username }} · {{ r.param }} · {{ r.fingerprint[:12] }}…</option>{% endfor %}</select>
+<label>Your AES key (mode 1)</label><select name="aes_key">{% for a in aes %}<option value="{{ a.id }}">AES key #{{ a.id }}</option>{% endfor %}</select>
+<label>Intended confidentiality duration</label><select name="years">{% for y in [1,5,10,20,30,50] %}<option value="{{ y }}" {{ 'selected' if y==10 }}>{{ y }} years</option>{% endfor %}</select> or custom years: <input name="custom_years" type="number" min="1" max="100" style="width:90px">
+<label>Sensitivity</label><select name="sensitivity"><option>general</option><option>confidential</option><option>highly confidential</option><option>critical</option></select>
+<p><button>Encrypt</button></p><p class="na">The duration is your confidentiality requirement, not a guaranteed cryptographic lifetime. Always verify the receiver's key fingerprint out of band.</p></form></div>
+<div class="card scroll"><h3>Your packages</h3><table><tr><th>ID</th><th>Mode</th><th>File</th><th>Original</th><th>Package</th><th>Until</th><th></th></tr>{% for p in pkgs %}<tr id="pkg{{ p.id }}"><td>{{ p.id }}</td><td>{{ p.mode }}</td><td>{{ p.filename }}</td><td>{{ p.orig_size }} B</td><td>{{ p.pkg_size }} B</td><td>{{ p.until }}</td><td><a style="color:var(--cy)" href="/packages/{{ p.id }}/download">download</a></td></tr>{% else %}<tr><td colspan="7" class="na">None yet.</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,3 @@
+# Status (refined release)
+Verified by executed tests (62 pass on pqcrypto and on kyber-py, Linux sandbox): crypto, backends, interoperability, auth, authorisation, AES sharing/revocation, HNDL stages, benchmarks (background, failure, limits), analytics filtering/isolation, exports, activity history, migration + rollback, legacy-package compatibility, security regressions.
+NOT executed here: browser rendering (charts, print preview, PDF, mobile), Windows run of any of this release, pqcrypto install on Windows, formal re-run of your experiments with methodology v2 (optional; legacy data is preserved).

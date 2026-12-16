@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block body %}<h2>Decrypt File (Receiver)</h2><div class="card"><form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{ csrf_token }}">
+<label>Import package file (.qspk)</label><input type="file" name="package"><label>…or a package available to you</label><select name="package_id"><option value="">—</option>{% for p in avail %}<option value="{{ p.id }}">#{{ p.id }} {{ p.mode }} {{ p.filename }}</option>{% endfor %}</select>
+<label>Your key</label><select name="key">{% for k in keys %}<option value="{{ k.id }}">#{{ k.id }} {{ k.kind }} {{ k.param }}</option>{% endfor %}</select>
+<p><button>Authenticate &amp; decrypt</button></p><p class="na">Plaintext is released only after the GCM tag verifies; the recovered file is streamed to you and not retained.</p></form></div>{% endblock %}

@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title or 'QuantumShield' }} · QuantumShield</title><link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}"></head><body>
+{% if user %}<nav><h1>🛡 QuantumShield</h1><a href="/">Dashboard</a>
+<small>Research highlights</small><a href="/lab">Comparison Lab</a><a href="/simulate">HNDL Simulation</a>
+<small>Approaches</small><a href="/aes">① AES-256-GCM only</a><a href="/mlkem">② ML-KEM only</a><a href="/proposed">③ ML-KEM + AES (proposed)</a><a href="/classical">④ RSA + AES (reference)</a>
+<small>Evaluation</small><a href="/benchmark">Performance Benchmark</a><a href="/analytics">Analytics &amp; Reports</a>
+<small>Protect files</small><a href="/keys">Key Management</a><a href="/encrypt">Encrypt / Sender</a><a href="/decrypt">Decrypt / Receiver</a>
+<small>Project</small><a href="/history">Activity History</a><a href="/about">About Project</a>
+<div style="margin:10px 8px;font-size:12px;color:var(--mut)">ML-KEM backend: <b style="color:var(--cy)">{{ backend }}</b></div><form method="post" action="/logout" style="margin:14px 8px"><input type="hidden" name="csrf" value="{{ csrf_token }}"><button>Logout ({{ user }})</button></form></nav>{% endif %}
+<main>{% for c,m in get_flashed_messages(with_categories=true) %}<div class="msg {{ c }}">{{ m }}</div>{% endfor %}{% block body %}{% endblock %}</main><script>document.addEventListener('submit',e=>{if(e.defaultPrevented)return;const b=e.target.querySelector('button:not([type=button])');if(b&&!b.disabled){setTimeout(()=>{b.disabled=true;b.classList.add('busy');b.dataset.t=b.textContent;b.textContent='Working…'},0)}});window.addEventListener('pageshow',()=>document.querySelectorAll('button.busy').forEach(b=>{b.disabled=false;b.classList.remove('busy');if(b.dataset.t)b.textContent=b.dataset.t}));</script></body></html>

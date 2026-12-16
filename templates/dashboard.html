@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block body %}<h2>Dashboard</h2><div class="grid">{% for k,v in stats.items() %}<div class="card stat"><b>{{ v }}</b>{{ k }}</div>{% endfor %}</div>
+<div class="card"><h3>Recent activity</h3>{% if recent %}<table><tr><th>Time</th><th>Action</th><th>Detail</th></tr>{% for r in recent %}<tr><td>{{ r.created }}</td><td>{{ r.action }}</td><td>{{ r.detail }}</td></tr>{% endfor %}</table>{% else %}<p class="na">No activity yet. Start with Key Management.</p>{% endif %}</div>{% endblock %}
